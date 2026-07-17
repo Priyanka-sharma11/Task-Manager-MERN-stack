@@ -14,9 +14,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors({
     origin: "https://task-manager-mern-stack-eight.vercel.app",
     credentials: true,
-    methods: ["GET","POST","PUT","DELETE","OPTIONS"],
-    allowedHeaders: ["Content-Type","Authorization"],
-}));
+    }));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);

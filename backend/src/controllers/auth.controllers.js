@@ -32,11 +32,7 @@ const registerUser = asyncHandler(async (req, res) => {
     process.env.JWT_SECRET,
   );
 
-  res.cookie("token", token, {
-    httpOnly: true,
-    secure: true,
-    sameSite: "none",
-  });
+  res.cookie("token", token);
 
   return res.status(200).json({
     message: "User Registered Successfully",
@@ -73,11 +69,7 @@ const loginUser = asyncHandler(async (req, res) => {
     process.env.JWT_SECRET,
   );
 
-  res.cookie("token", token, {
-    httpOnly: true,
-    secure: true,
-    sameSite: "none",
-  });
+  res.cookie("token", token);
 
   res.status(200).json({
     message: "user logged in successfully",
@@ -90,11 +82,7 @@ const loginUser = asyncHandler(async (req, res) => {
 });
 
 const logoutUser = asyncHandler(async (req, res) => {
- res.clearCookie("token", {
-    httpOnly: true,
-    secure: true,
-    sameSite: "none",
-});
+ res.clearCookie("token");
   return res.status(200).json({
     message: "Logged out successfully",
   });
