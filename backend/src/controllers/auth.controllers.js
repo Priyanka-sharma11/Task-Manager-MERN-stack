@@ -8,7 +8,7 @@ const registerUser = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
 
   if (!name || !email || !password) {
-    throw new ApiError(400,"Required Feild Missing")
+    throw new ApiError(400, "Required Feild Missing");
   }
 
   const existedUser = await userModel.findOne({ email });
@@ -32,7 +32,11 @@ const registerUser = asyncHandler(async (req, res) => {
     process.env.JWT_SECRET,
   );
 
-  res.cookie("token", token);
+  res.cookie("token", token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+  });
 
   return res.status(200).json({
     message: "User Registered Successfully",
@@ -48,18 +52,18 @@ const loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
-   throw new ApiError(400,"Email and password are required")
+    throw new ApiError(400, "Email and password are required");
   }
 
   const user = await userModel.findOne({ email });
   if (!user) {
-    throw new ApiError(404,"User doesn't exists")
+    throw new ApiError(404, "User doesn't exists");
   }
 
   const passwordCorrect = await bcrypt.compare(password, user.password);
 
   if (!passwordCorrect) {
-    throw new ApiError(401,"Password Incorrect")
+    throw new ApiError(401, "Password Incorrect");
   }
 
   const token = jwt.sign(
@@ -69,7 +73,11 @@ const loginUser = asyncHandler(async (req, res) => {
     process.env.JWT_SECRET,
   );
 
-  res.cookie("token", token);
+  res.cookie("token", token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+  });
 
   res.status(200).json({
     message: "user logged in successfully",
