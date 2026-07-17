@@ -13,11 +13,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(
   cors({
-    origin: [
-  "http://localhost:5174",
-  "http://localhost:5173",
-  "https://ems-mern-project.vercel.app",
-],
+    origin:"https://task-manager-mern-stack-eight.vercel.app",
     credentials: true,
   }),
 );
