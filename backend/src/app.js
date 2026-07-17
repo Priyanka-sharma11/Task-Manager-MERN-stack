@@ -30,5 +30,3 @@ app.use(errorHandler)
  
 module.exports = app;
 
-//remaining
-//joi, error handling middleware, cookie options
