@@ -12,7 +12,7 @@ app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(cors({
-    origin: "https://task-manager-mern-stack-eight.vercel.app",
+    origin: "https://task-manager-mern-stack-alpha.vercel.app",
     credentials: true,
     }));
 
